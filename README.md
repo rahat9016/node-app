@@ -1,93 +1,158 @@
-# backend
+# ATI Limited Service — Backend
 
+A maintainable Node.js + TypeScript backend for ATI Limited (Bangladesh International School). This repository contains an Express API with MongoDB (Mongoose), request validation, logging, and Swagger API documentation exposed at `/api-docs/`.
 
+## Table of contents
 
-## Getting started
+- [Features](#features)
+- [Status](#status)
+- [Prerequisites](#prerequisites)
+- [Environment variables](#environment-variables)
+- [Install and run](#install-and-run)
+- [Docker](#docker)
+- [API documentation (Swagger)](#api-documentation-swagger)
+- [Project structure](#project-structure)
+- [Scripts](#scripts)
+- [Testing & linting](#testing--linting)
+- [Contributing](#contributing)
+- [License & contact](#license--contact)
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Features
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- TypeScript + Express server
+- MongoDB via Mongoose models
+- JWT-based authentication helpers
+- Request validation (Zod) and centralized error handling
+- File uploads (Multer) and EJS view(s)
+- Swagger UI for interactive API docs
+- Winston logging with daily rotate files
 
-## Add your files
+## Status
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+Active development. Core endpoints and modules live under `src/app/modules/`.
+
+## Prerequisites
+
+- Node.js >= 18
+- npm or yarn
+- MongoDB (local or remote)
+- Docker & Docker Compose (optional, for containers)
+
+## Environment variables
+
+Create a `.env` file in the project root (or set env vars in your runtime). Typical variables used by the app:
+
+- `PORT` — server port (default: 5000)
+- `MONGO_URI` — MongoDB connection string
+- `JWT_SECRET` — secret used to sign JWTs
+- `NODE_ENV` — development | production
+
+Adjust these for your environment. The app uses `dotenv` to load `.env` in development.
+
+## Install and run
+
+1. Install dependencies:
+
+```bash
+npm install
+# or: yarn
+```
+
+2. Start in development (auto-reload with nodemon):
+
+```bash
+npm run dev:start
+```
+
+3. Start in production (ts-node):
+
+```bash
+npm start
+```
+
+By default the server listens on the value of `PORT` (commonly `5000`).
+
+## Docker
+
+This project includes a `Dockerfile` and `docker-compose.yml` for local containerized runs. To build and run with Docker Compose:
+
+```bash
+docker-compose up --build
+```
+
+This will build the image(s) and start services. The API will be reachable on the configured port.
+
+## API documentation (Swagger)
+
+The app exposes interactive Swagger UI to explore and test the API. When the server is running, open:
 
 ```
-cd existing_repo
-git remote add origin http://192.168.0.13/webdev/bangladesh-international-school/backend.git
-git branch -M main
-git push -uf origin main
+http://localhost:<PORT>/api-docs/
 ```
 
-## Integrate with your tools
+Replace `<PORT>` with your configured `PORT` (default `5000`).
 
-- [ ] [Set up project integrations](http://192.168.0.13/webdev/bangladesh-international-school/backend/-/settings/integrations)
+Example:
 
-## Collaborate with your team
+```
+http://localhost:5000/api-docs/
+```
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+The Swagger UI lists available endpoints, request/response schemas, and lets you execute requests from the browser.
 
-## Test and Deploy
+Note: If the docs or swagger configuration need adjustment the swagger setup is in `src/swagger/`.
 
-Use the built-in continuous integration in GitLab.
+## Project structure (important files)
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+- `src/server.ts` — application entry (starts Express)
+- `src/app.ts` — app configuration (middleware, routes)
+- `src/app/modules/` — domain modules (auth, blog, admissions, etc.)
+- `src/app/middlewares/` — auth, validation, error handling
+- `src/shared/` — helpers (asyncHandler, logger, sendResponse)
+- `src/swagger/` — Swagger/OpenAPI setup
+- `docker-compose.yml`, `Dockerfile` — containerization
 
-***
+Explore modules under `src/app/modules/` for controllers, services, routes and validations.
 
-# Editing this README
+## Scripts
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+- `npm run dev:start` — Start dev server with nodemon
+- `npm start` — Run server with ts-node
+- `npm run lint:check` — Run ESLint checks
+- `npm run lint:fix` — Auto-fix lint issues
+- `npm run prettier:fix` — Format files with Prettier
 
-## Suggestions for a good README
+Refer to `package.json` for the full list of scripts.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Testing & linting
 
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+There are no automated tests in the repository yet. Use the lint scripts above to check formatting and code quality. Adding unit/integration tests (Jest, supertest) is recommended as a next step.
 
 ## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Contributions are welcome. Recommended workflow:
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+1. Fork the repository
+2. Create a feature branch from `main`
+3. Run linters and formatters before submitting a PR
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Please open issues for bugs or feature requests.
 
-## License
-For open source projects, say how it is licensed.
+## License & contact
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Author: Minhazur Rahman
+License: ISC
+
+For questions or help, open an issue or contact the repository owner.
+
+---
+
+If you want, I can also:
+
+- Add badges (build, lint)
+- Add a short CONTRIBUTING.md and a minimal test scaffold
+- Generate example `.env.example`
+
+Would you like me to add any of those now?
+# backend
+
