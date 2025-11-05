@@ -1,0 +1,15 @@
+version: "3.8"
+services:
+  backend:
+    build: .
+    container_name: express_backend
+    restart: always
+    ports:
+      - "5001:5000"       # host:container
+    env_file:
+      - .env
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    command: yarn start    # override Dockerfile CMD
+    working_dir: /usr/src/app
