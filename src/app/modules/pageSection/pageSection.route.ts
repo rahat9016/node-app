@@ -1,7 +1,7 @@
 import express from 'express';
 import validateRequest from '../../middlewares/validateRequest';
-import { BlogController } from './blog.controller';
-import { BlogValidation } from './blog.validation';
+import { BlogController } from './pageSection.controller';
+import { BlogValidation } from './pageSection.validation';
 
 const router = express.Router();
 

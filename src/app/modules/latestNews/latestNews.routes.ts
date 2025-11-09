@@ -14,12 +14,7 @@ router.post(
   LatestNewsController.createLatestNews
 );
 router.get('/latest-news/:id', LatestNewsController.getLatestNewsById);
-router.get(
-  '/latest-news-list',
-  authenticate,
-  authorize('admin'),
-  LatestNewsController.latestNewsList
-);
+router.get('/latest-news-list', LatestNewsController.latestNewsList);
 router.patch(
   '/latest-news/:id',
   authenticate,

@@ -1,17 +1,17 @@
 /* eslint-disable no-extra-boolean-cast */
-import path from 'path';
+import { Request } from 'express';
 import fs from 'fs';
 import httpStatus from 'http-status';
+import mongoose from 'mongoose';
+import path from 'path';
 import ApiError from '../../../errors/ApiError';
+import Faculty from '../faculty/faculty.model';
 import {
   IMediaGallery,
   PaginationGalleryLibraryGroup,
   PaginationMediaGallery,
 } from './mediaLibary.interface';
-import { Request } from 'express';
 import { GalleryLibrary, MediaGalleryLibrary } from './mediaLibrary.model';
-import mongoose from 'mongoose';
-import Category from '../group/group.model';
 
 const uploadImages = async (req: Request): Promise<IMediaGallery[] | null> => {
   // eslint-disable-next-line no-undef
@@ -105,7 +105,7 @@ const uploadImagesFromGallery = async (req: Request) => {
   try {
     const { images, categoryId } = req.body;
 
-    const validCategoryId = await Category.countDocuments({
+    const validCategoryId = await Faculty.countDocuments({
       _id: { $in: categoryId },
     });
     if (!validCategoryId) {

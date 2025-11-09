@@ -26,7 +26,7 @@ const getAllLatestNews = async (
     .limit(limit)
     .lean()
     .sort({ createdAt: -1 })
-    .select('_id name activeStatus');
+    .select('_id name activeStatus createdAt updatedAt');
   const total = await LatestNews.countDocuments();
   return { data: result, total };
 };

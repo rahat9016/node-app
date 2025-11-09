@@ -2,8 +2,8 @@ import { Request, Response } from 'express';
 import httpStatus from 'http-status';
 import asyncHandler from '../../../shared/asyncHandler';
 import sendResponse from '../../../shared/sendResponse';
-import { IBlog } from './blog.interface';
-import { BlogService } from './blog.service';
+import { IPageSection } from './pageSection.interface';
+import { BlogService } from './pageSection.service';
 
 // ? Create Blog
 
@@ -11,7 +11,7 @@ const createBlog = asyncHandler(async (req: Request, res: Response) => {
   const { ...blogData } = req.body;
   const result = await BlogService.createBlog(blogData);
 
-  sendResponse<IBlog>(res, {
+  sendResponse<IPageSection>(res, {
     statusCode: httpStatus.OK,
     success: true,
     message: 'Blog created successfully!',
@@ -24,7 +24,7 @@ const createBlog = asyncHandler(async (req: Request, res: Response) => {
 const getBlogs = asyncHandler(async (req: Request, res: Response) => {
   const result = await BlogService.getAllBlogs();
 
-  sendResponse<IBlog[]>(res, {
+  sendResponse<IPageSection[]>(res, {
     statusCode: httpStatus.OK,
     success: true,
     message: 'Blogs retrieved successfully!',
@@ -37,7 +37,7 @@ const getBlogs = asyncHandler(async (req: Request, res: Response) => {
 const getActiveBlogs = asyncHandler(async (req: Request, res: Response) => {
   const result = await BlogService.getActiveBlogs();
 
-  sendResponse<IBlog[]>(res, {
+  sendResponse<IPageSection[]>(res, {
     statusCode: httpStatus.OK,
     success: true,
     message: 'Blogs retrieved successfully!',
@@ -51,7 +51,7 @@ const getSingleBlog = asyncHandler(async (req: Request, res: Response) => {
   const id = req.params.id;
   const result = await BlogService.getSingleBlog(id);
 
-  sendResponse<IBlog>(res, {
+  sendResponse<IPageSection>(res, {
     statusCode: httpStatus.OK,
     success: true,
     message: 'Blog retrieved successfully!',
@@ -67,7 +67,7 @@ const updateBlog = asyncHandler(async (req: Request, res: Response) => {
 
   const result = await BlogService.updateBlog(id, updatedData);
 
-  sendResponse<IBlog>(res, {
+  sendResponse<IPageSection>(res, {
     statusCode: httpStatus.OK,
     success: true,
     message: 'Blog updated successfully!',

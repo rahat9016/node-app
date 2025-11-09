@@ -1,20 +1,18 @@
 /* eslint-disable no-unused-vars */
 import { Model } from 'mongoose';
 
-// types/category.ts
-export type ICategory = {
+export type IFaculty = {
   _id?: string;
   name: string;
   description?: string;
+  activeStatus?: boolean;
   createdAt?: Date;
   updatedAt?: Date;
-}
+};
 
-
-
-export type ICategoryModel = Model<ICategory, Record<string, unknown>>;
+export type IFacultyModel = Model<IFaculty, Record<string, unknown>>;
 
 export type IPaginationAdmission = {
-  data: ICategory[];
+  data: IFaculty[];
   total: number;
 };
