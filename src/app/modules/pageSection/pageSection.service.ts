@@ -1,32 +1,32 @@
 import httpStatus from 'http-status';
 import ApiError from '../../../errors/ApiError';
-import { IBlog } from './blog.interface';
-import { Blog } from './blog.model';
+import { IPageSection } from './pageSection.interface';
+import { Blog } from './pageSection.model';
 
 // ? Create Blog
 
-const createBlog = async (payload: IBlog): Promise<IBlog | null> => {
+const createBlog = async (payload: IPageSection): Promise<IPageSection | null> => {
   const result = await Blog.create(payload);
   return result;
 };
 
 // ? Get all blogs
 
-const getAllBlogs = async (): Promise<IBlog[] | null> => {
+const getAllBlogs = async (): Promise<IPageSection[] | null> => {
   const result = await Blog.find();
   return result;
 };
 
 // ? Get active blogs
 
-const getActiveBlogs = async (): Promise<IBlog[] | null> => {
+const getActiveBlogs = async (): Promise<IPageSection[] | null> => {
   const result = await Blog.find({ activeStatus: true });
   return result;
 };
 
 // ? Get a single blog
 
-const getSingleBlog = async (id: string): Promise<IBlog | null> => {
+const getSingleBlog = async (id: string): Promise<IPageSection | null> => {
   const result = await Blog.findById(id);
   return result;
 };
@@ -35,8 +35,8 @@ const getSingleBlog = async (id: string): Promise<IBlog | null> => {
 
 const updateBlog = async (
   id: string,
-  payload: Partial<IBlog>
-): Promise<IBlog | null> => {
+  payload: Partial<IPageSection>
+): Promise<IPageSection | null> => {
   const isExist = await Blog.findOne({ id });
 
   if (!isExist) {

@@ -1,7 +1,7 @@
 import express from 'express';
 import { AdmissionRoutes } from '../modules/admissions/admission.routes';
 import { AuthRoutes } from '../modules/auth/auth.routes';
-import { groupRoutes } from '../modules/group/group.routes';
+import { facultyRoutes } from '../modules/faculty/faculty.routes';
 import { LatestNewsRoutes } from '../modules/latestNews/latestNews.routes';
 import { MediaLibraryRoutes } from '../modules/mediaLibrary/mediaLibrary.routes';
 
@@ -25,8 +25,8 @@ const moduleRoutes = [
     route: MediaLibraryRoutes,
   },
   {
-    path: '/group',
-    route: groupRoutes,
+    path: '/',
+    route: facultyRoutes,
   },
 ];
 

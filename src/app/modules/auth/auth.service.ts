@@ -1,11 +1,11 @@
 /* eslint-disable no-unused-vars */
 
 import bcrypt from 'bcrypt';
-import { IAuth, PaginationUser } from './auth.interface';
-import { Auth } from './auth.model';
-import { generateAccessToken, generateRefreshToken } from '../../util/jwt';
 import jwt, { TokenExpiredError } from 'jsonwebtoken';
 import config from '../../../config';
+import { generateAccessToken, generateRefreshToken } from '../../util/jwt';
+import { IAuth, PaginationUser } from './auth.interface';
+import { Auth } from './auth.model';
 const createUser = async (payload: IAuth): Promise<IAuth | null> => {
   const result = await Auth.create(payload);
   return result;
@@ -63,16 +63,15 @@ const refreshTokens = async (token: string) => {
 const getAllUser = async (
   skip: number,
   limit: number,
-  search: string,
+  search: string
 ): Promise<PaginationUser | null> => {
-
   const searchQuery = search
     ? {
         $or: [
-          { firstName: { $regex: search, $options: "i" } },
-          { lastName: { $regex: search, $options: "i" } },
-          { email: { $regex: search, $options: "i" } },
-          { contact: { $regex: search, $options: "i" } },
+          { firstName: { $regex: search, $options: 'i' } },
+          { lastName: { $regex: search, $options: 'i' } },
+          { email: { $regex: search, $options: 'i' } },
+          { contact: { $regex: search, $options: 'i' } },
         ],
       }
     : {};
@@ -83,7 +82,7 @@ const getAllUser = async (
     .lean()
     .sort({ createdAt: -1 })
     .select(
-      '_id firstName lastName email profile contact address role active'
+      '_id firstName lastName email profile contact address role activeStatus createdAt updatedAt'
     );
   const total = await Auth.countDocuments();
   return { data: result, total };
@@ -91,7 +90,7 @@ const getAllUser = async (
 
 const getUserById = async (id: string) => {
   const result = await Auth.findById(id).select(
-    '_id firstName lastName email profile contact address role active'
+    '_id firstName lastName email profile contact address role activeStatus'
   );
   return result;
 };
