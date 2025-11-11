@@ -1,7 +1,7 @@
 import express from 'express';
 import validateRequest from '../../middlewares/validateRequest';
-import { BlogController } from './pageSection.controller';
-import { BlogValidation } from './pageSection.validation';
+import { BlogController } from './facultyTeacher.controller';
+import { BlogValidation } from './facultyTeacher.validation';
 
 const router = express.Router();
 
@@ -20,4 +20,4 @@ router.patch(
   BlogController.updateBlog
 );
 
-export const BlogRoutes = router;
+export const FacultyRoutes = router;

@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 import { Model } from 'mongoose';
 
-export type IFaculty = {
+export type IDepartment = {
   _id?: string;
   name: string;
   description?: string;
@@ -10,9 +10,9 @@ export type IFaculty = {
   updatedAt?: Date;
 };
 
-export type IFacultyModel = Model<IFaculty, Record<string, unknown>>;
+export type IDepartmentModel = Model<IDepartment, Record<string, unknown>>;
 
 export type IPaginationAdmission = {
-  data: IFaculty[];
+  data: IDepartment[];
   total: number;
 };

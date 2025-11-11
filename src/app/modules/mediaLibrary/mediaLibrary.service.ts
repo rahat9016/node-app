@@ -5,7 +5,7 @@ import httpStatus from 'http-status';
 import mongoose from 'mongoose';
 import path from 'path';
 import ApiError from '../../../errors/ApiError';
-import Faculty from '../faculty/faculty.model';
+import Faculty from '../department/department.model';
 import {
   IMediaGallery,
   PaginationGalleryLibraryGroup,

@@ -1,7 +1,8 @@
 import express from 'express';
 import { AdmissionRoutes } from '../modules/admissions/admission.routes';
 import { AuthRoutes } from '../modules/auth/auth.routes';
-import { facultyRoutes } from '../modules/faculty/faculty.routes';
+import { departmentRoutes } from '../modules/department/department.routes';
+import { FacultyRoutes } from '../modules/facultyTeacher/facultyTeacher.route';
 import { LatestNewsRoutes } from '../modules/latestNews/latestNews.routes';
 import { MediaLibraryRoutes } from '../modules/mediaLibrary/mediaLibrary.routes';
 
@@ -26,7 +27,11 @@ const moduleRoutes = [
   },
   {
     path: '/',
-    route: facultyRoutes,
+    route: departmentRoutes,
+  },
+  {
+    path: '/faculty',
+    route: FacultyRoutes,
   },
 ];
 

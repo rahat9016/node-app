@@ -1,7 +1,7 @@
 import mongoose, { Schema } from 'mongoose';
-import { IFaculty, IFacultyModel } from './faculty.interface';
+import { IDepartment, IDepartmentModel } from './department.interface';
 
-const FacultySchema = new Schema<IFaculty>(
+const DepartmentSchema = new Schema<IDepartment>(
   {
     name: { type: String, required: true, unique: true, trim: true },
     description: { type: String },
@@ -13,8 +13,8 @@ const FacultySchema = new Schema<IFaculty>(
   { timestamps: true }
 );
 
-const Faculty = mongoose.model<IFaculty, IFacultyModel>(
-  'Faculty',
-  FacultySchema
+const Department = mongoose.model<IDepartment, IDepartmentModel>(
+  'Department',
+  DepartmentSchema
 );
-export default Faculty;
+export default Department;

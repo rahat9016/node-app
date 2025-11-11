@@ -1,9 +1,9 @@
 /**
  * @swagger
- * /api/v1/faculty:
+ * /api/v1/department:
  *   post:
- *     summary: Create a new faculty
- *     tags: [Faculty]
+ *     summary: Create a new department
+ *     tags: [Department]
  *     security:
  *       - bearerAuth: []   # Requires authentication
  *     requestBody:
@@ -23,7 +23,7 @@
  *                 example: "Department of Computer Science and Engineering"
  *     responses:
  *       201:
- *         description: Faculty created successfully
+ *         description: department created successfully
  *         content:
  *           application/json:
  *             schema:
@@ -34,7 +34,7 @@
  *                   example: true
  *                 message:
  *                   type: string
- *                   example: Faculty created successfully
+ *                   example: department created successfully
  *                 data:
  *                   type: object
  *                   properties:
@@ -102,11 +102,11 @@
 
 /**
  * @swagger
- * /api/v1/faculty/{id}:
+ * /api/v1/department/{id}:
  *   patch:
- *     summary: Update an existing faculty
- *     description: Allows an admin to update a faculty’s name or description by ID.
- *     tags: [Faculty]
+ *     summary: Update an existing department
+ *     description: Allows an admin to update a department’s name or description by ID.
+ *     tags: [Department]
  *     security:
  *       - bearerAuth: []
  *     parameters:
@@ -115,7 +115,7 @@
  *         required: true
  *         schema:
  *           type: string
- *         description: The ID of the faculty to update
+ *         description: The ID of the department to update
  *     requestBody:
  *       required: true
  *       content:
@@ -125,13 +125,13 @@
  *             properties:
  *               name:
  *                 type: string
- *                 example: Updated Faculty Name
+ *                 example: Updated department Name
  *               description:
  *                 type: string
- *                 example: Updated faculty description text
+ *                 example: Updated department description text
  *     responses:
  *       200:
- *         description: Faculty updated successfully
+ *         description: department updated successfully
  *         content:
  *           application/json:
  *             schema:
@@ -142,7 +142,7 @@
  *                   example: true
  *                 message:
  *                   type: string
- *                   example: Faculty updated successfully
+ *                   example: department updated successfully
  *                 data:
  *                   type: object
  *                   properties:
@@ -151,37 +151,37 @@
  *                       example: "67315593b9a53f97e7c8ab45"
  *                     name:
  *                       type: string
- *                       example: Updated Faculty Name
+ *                       example: Updated department Name
  *                     description:
  *                       type: string
- *                       example: Updated faculty description text
+ *                       example: Updated department description text
  *       400:
  *         description: Invalid request or validation failed
  *       401:
  *         description: Unauthorized — missing or invalid token
  *       403:
- *         description: Forbidden — only admin can update faculty
+ *         description: Forbidden — only admin can update department
  *       404:
- *         description: Faculty not found
+ *         description: department not found
  *       500:
  *         description: Internal server error
  */
 
 /**
  * @swagger
- * /api/v1/faculty:
+ * /api/v1/department:
  *   get:
- *     summary: Get all faculties (with pagination, search, and toggle)
+ *     summary: Get all department (with pagination, search, and toggle)
  *     description: |
- *       Retrieve a list of faculties with flexible query options.
+ *       Retrieve a list of department with flexible query options.
  *       <br><br>
  *       **Examples:**
  *       | Case | Query | Description |
  *       |------|--------|-------------|
- *       | Get paginated data | `/api/v1/faculty?page=1&limit=10` | Returns only 10 results per page |
- *       | Get all data (no pagination) | `/api/v1/faculty?pagination=false` | Returns all faculties at once |
- *       | Search without pagination | `/api/v1/faculty?search=Science&pagination=false` | Returns all matching results |
- *     tags: [Faculty]
+ *       | Get paginated data | `/api/v1/department?page=1&limit=10` | Returns only 10 results per page |
+ *       | Get all data (no pagination) | `/api/v1/department?pagination=false` | Returns all department at once |
+ *       | Search without pagination | `/api/v1/department?search=Science&pagination=false` | Returns all matching results |
+ *     tags: [Department]
  *     parameters:
  *       - in: query
  *         name: page
@@ -206,10 +206,10 @@
  *         schema:
  *           type: string
  *           example: "Science"
- *         description: "Search by faculty name (optional)"
+ *         description: "Search by department name (optional)"
  *     responses:
  *       200:
- *         description: Successfully retrieved faculty list
+ *         description: Successfully retrieved department list
  *         content:
  *           application/json:
  *             schema:
@@ -220,7 +220,7 @@
  *                   example: true
  *                 message:
  *                   type: string
- *                   example: Faculty list fetched successfully
+ *                   example: department list fetched successfully
  *                 meta:
  *                   type: object
  *                   properties:
@@ -243,7 +243,7 @@
  *                         example: "67315593b9a53f97e7c8ab45"
  *                       name:
  *                         type: string
- *                         example: "Faculty of Science"
+ *                         example: "department of Science"
  *                       description:
  *                         type: string
  *                         example: "Covers departments of Physics, Chemistry, and Biology"
@@ -268,21 +268,21 @@
 
 /**
  * @swagger
- * /api/v1/faculty/{id}:
+ * /api/v1/department/{id}:
  *   get:
- *     summary: Get a faculty by ID
- *     description: Retrieve detailed information of a single faculty by its unique ID.
- *     tags: [Faculty]
+ *     summary: Get a department by ID
+ *     description: Retrieve detailed information of a single department by its unique ID.
+ *     tags: [Department]
  *     parameters:
  *       - in: path
  *         name: id
  *         required: true
  *         schema:
  *           type: string
- *         description: The unique ID of the faculty
+ *         description: The unique ID of the department
  *     responses:
  *       200:
- *         description: Faculty details retrieved successfully
+ *         description: department details retrieved successfully
  *         content:
  *           application/json:
  *             schema:
@@ -293,7 +293,7 @@
  *                   example: true
  *                 message:
  *                   type: string
- *                   example: Faculty fetched successfully
+ *                   example: department fetched successfully
  *                 data:
  *                   type: object
  *                   properties:
@@ -302,7 +302,7 @@
  *                       example: "670bfa38ad33c4b001f8d8b12"
  *                     name:
  *                       type: string
- *                       example: "Science Faculty"
+ *                       example: "Science department"
  *                     description:
  *                       type: string
  *                       example: "Focuses on Physics, Chemistry, and Biology."
@@ -318,7 +318,7 @@
  *                       format: date-time
  *                       example: "2025-11-04T12:40:20Z"
  *       404:
- *         description: Faculty not found
+ *         description: department not found
  *       500:
  *         description: Internal server error
  */
@@ -326,11 +326,11 @@
 
 /**
  * @swagger
- * /api/v1/faculty/{id}:
+ * /api/v1/department/{id}:
  *   delete:
- *     summary: Delete a faculty by ID
- *     description: Permanently remove a faculty entry by its ID. Only admins are allowed.
- *     tags: [Faculty]
+ *     summary: Delete a department by ID
+ *     description: Permanently remove a department entry by its ID. Only admins are allowed.
+ *     tags: [Department]
  *     security:
  *       - bearerAuth: []    # Requires admin authentication
  *     parameters:
@@ -339,10 +339,10 @@
  *         required: true
  *         schema:
  *           type: string
- *         description: The unique ID of the faculty
+ *         description: The unique ID of the department
  *     responses:
  *       200:
- *         description: Faculty deleted successfully
+ *         description: department deleted successfully
  *         content:
  *           application/json:
  *             schema:
@@ -353,13 +353,13 @@
  *                   example: true
  *                 message:
  *                   type: string
- *                   example: Faculty deleted successfully
+ *                   example: department deleted successfully
  *       401:
  *         description: Unauthorized — Missing or invalid token
  *       403:
- *         description: Forbidden — Only admin users can delete faculties
+ *         description: Forbidden — Only admin users can delete department
  *       404:
- *         description: Faculty not found
+ *         description: department not found
  *       500:
  *         description: Internal server error
  */
