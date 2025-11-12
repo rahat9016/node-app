@@ -4,9 +4,12 @@ import { IGenericErrorMessage } from '../interfaces/error';
 
 const handleZodError = (error: ZodError): IGenericErrorResponse => {
   const errors: IGenericErrorMessage[] = error.issues.map((issue: ZodIssue) => {
+    // Get only the field name (last part of the path)
+    const fieldName = issue.path[issue.path.length - 1];
+    
     return {
-      path: issue?.path[issue.path.length - 1],
-      message: issue?.message,
+      path: fieldName || '',
+      message: issue.message,
     };
   });
 

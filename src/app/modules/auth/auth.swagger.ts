@@ -66,11 +66,11 @@
  *               email:
  *                 type: string
  *                 format: email
- *                 example: john@example.com
+ *                 example: rahat@gmail.com
  *               password:
  *                 type: string
  *                 format: password
- *                 example: Pass@123
+ *                 example: 123456
  *     responses:
  *       200:
  *         description: Successful login

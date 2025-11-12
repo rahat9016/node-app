@@ -29,7 +29,6 @@ const departmentUpdate = asyncHandler(async (req: Request, res: Response) => {
 });
 
 const departmentList = asyncHandler(async (req: Request, res: Response) => {
-  // parse query params
   const pagination = req.query.pagination !== 'false'; // default true
   const current_page = Number(req.query.page) || 1;
   const limit = Number(req.query.limit) || 10;

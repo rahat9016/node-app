@@ -5,7 +5,6 @@
   "main": "src/server.ts",
   "scripts": {
     "start": "ts-node src/server.ts",
-    
     "dev:start": "nodemon --watch src --ext ts --exec ts-node src/server.ts",
     "lint:check": "eslint --ignore-path .eslintignore --ext .js,.ts .",
     "lint:fix": "eslint . --fix",
@@ -58,6 +57,7 @@
     "html-pdf": "^3.0.1",
     "http-status": "^1.7.0",
     "jsonwebtoken": "^9.0.2",
+    "libphonenumber-js": "^1.12.26",
     "mongoose": "^7.2.1",
     "multer": "^1.4.5-lts.1",
     "nodemailer": "^6.10.0",

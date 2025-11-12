@@ -40,8 +40,9 @@ setupSwagger(app);
 app.use(ExpressMongoSanitize());
 
 // * Serve static files
-const publicPath = path.join(__dirname, '../public');
-app.use(express.static(publicPath));
+const uploadsPath = path.join(__dirname, '../public/uploads');
+app.use('/uploads', express.static(uploadsPath));
+
 app.set('views', path.join(__dirname, './views'))
 // * Application routes
 

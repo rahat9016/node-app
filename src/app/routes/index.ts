@@ -2,9 +2,10 @@ import express from 'express';
 import { AdmissionRoutes } from '../modules/admissions/admission.routes';
 import { AuthRoutes } from '../modules/auth/auth.routes';
 import { departmentRoutes } from '../modules/department/department.routes';
-import { FacultyRoutes } from '../modules/facultyTeacher/facultyTeacher.route';
-import { LatestNewsRoutes } from '../modules/latestNews/latestNews.routes';
+import { leafletRoutes } from '../modules/leaflet/leaflet.routes';
 import { MediaLibraryRoutes } from '../modules/mediaLibrary/mediaLibrary.routes';
+import { noticeRoutes } from '../modules/notice/notice.routes';
+import { TeacherRoutes } from '../modules/teacher/teacher.route';
 
 const router = express.Router();
 
@@ -15,7 +16,7 @@ const moduleRoutes = [
   },
   {
     path:'/',
-    route: LatestNewsRoutes, 
+    route: noticeRoutes, 
   },
   {
     path:'/student',
@@ -30,8 +31,12 @@ const moduleRoutes = [
     route: departmentRoutes,
   },
   {
-    path: '/faculty',
-    route: FacultyRoutes,
+    path: '/',
+    route: TeacherRoutes,
+  },
+  {
+    path: '/leaflet',
+    route: leafletRoutes,
   },
 ];
 

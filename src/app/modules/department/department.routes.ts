@@ -25,4 +25,5 @@ router.patch(
 router.get('/department', departmentController.departmentList);
 router.delete('/department/:id', departmentController.departmentDelete);
 router.get('/department/:id', departmentController.departmentGetById);
+
 export const departmentRoutes = router;
