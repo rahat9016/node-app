@@ -1,20 +1,21 @@
 /* eslint-disable no-unused-vars */
 import { Model } from 'mongoose';
 
-export type ILeaflet = {
+export type IMediaSection = {
   _id?: string;
   image: string;
   originalName: string;
   size: number;
   mimetype: string;
   activeStatus: boolean;
+  sectionType: string;
   createdAt: Date;
   updatedAt: Date;
 };
 
-export type ILeafletModel = Model<ILeaflet, Record<string, unknown>>;
+export type IMediaSectionModel = Model<IMediaSection, Record<string, unknown>>;
 
-export type IPaginationLeaflet = {
-  data: ILeaflet[];
+export type IPaginationMediaSection = {
+  data: IMediaSection[];
   total: number;
 };

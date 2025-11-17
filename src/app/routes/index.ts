@@ -2,10 +2,14 @@ import express from 'express';
 import { AdmissionRoutes } from '../modules/admissions/admission.routes';
 import { AuthRoutes } from '../modules/auth/auth.routes';
 import { departmentRoutes } from '../modules/department/department.routes';
-import { leafletRoutes } from '../modules/leaflet/leaflet.routes';
 import { MediaLibraryRoutes } from '../modules/mediaLibrary/mediaLibrary.routes';
+import { mediaSectionRoutes } from '../modules/mediaSection/mediaSection.routes';
+import { NewAndNoticeRoutes } from '../modules/news-and-notice/newsNotice.route';
+import { NewsAndTagRoutes } from '../modules/newsTag/newsTag.route';
 import { noticeRoutes } from '../modules/notice/notice.routes';
 import { TeacherRoutes } from '../modules/teacher/teacher.route';
+import { OfficeStaffRoutes } from '../modules/office-staffs/officeStaffs.route';
+import { galleryCategoryRoutes } from '../modules/gallery-category/galleryCategory.routes';
 
 const router = express.Router();
 
@@ -15,7 +19,7 @@ const moduleRoutes = [
     route: AuthRoutes
   },
   {
-    path:'/',
+    path:'/notice',
     route: noticeRoutes, 
   },
   {
@@ -27,7 +31,7 @@ const moduleRoutes = [
     route: MediaLibraryRoutes,
   },
   {
-    path: '/',
+    path: '/department',
     route: departmentRoutes,
   },
   {
@@ -35,8 +39,24 @@ const moduleRoutes = [
     route: TeacherRoutes,
   },
   {
-    path: '/leaflet',
-    route: leafletRoutes,
+    path: '/media-section',
+    route: mediaSectionRoutes,
+  },
+  {
+    path: '/news-and-tag',
+    route: NewsAndTagRoutes,
+  },
+  {
+    path: '/news-and-notice',
+    route: NewAndNoticeRoutes,
+  },
+  {
+    path: '/office-staff',
+    route: OfficeStaffRoutes,
+  },
+  {
+    path: '/gallery-category',
+    route: galleryCategoryRoutes,
   },
 ];
 

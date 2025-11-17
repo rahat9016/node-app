@@ -114,7 +114,9 @@ const teacherList = asyncHandler(async (req: Request, res: Response) => {
 
   const data = result.data.map(teacher => ({
     ...teacher,
-    image: teacher.image ? `${req.protocol}://${req.get('host')}/uploads/${teacher.image}` : null
+    image: teacher.image
+      ? `${req.protocol}://${req.get('host')}/uploads/${teacher.image}`
+      : null,
   }));
 
   const { total_page, previous_page, next_page } = calculatePaginationOptions({
@@ -141,17 +143,21 @@ const teacherList = asyncHandler(async (req: Request, res: Response) => {
   });
 });
 
-
-const getTeachersByDepartment = asyncHandler(async (req: Request, res: Response) => {
-  const filters = {
+const getTeachersByDepartment = asyncHandler(
+  async (req: Request, res: Response) => {
+    const filters = {
       search: req.query.search as string,
       department: req.query.department as string,
-      activeStatus: req.query.activeStatus !== undefined 
-        ? req.query.activeStatus === 'true' 
-        : undefined
+      activeStatus:
+        req.query.activeStatus !== undefined
+          ? req.query.activeStatus === 'true'
+          : undefined,
     };
-
-    const result = await TeacherService.getTeachersByDepartment(filters);
+    const baseUrl = `${req.protocol}://${req.get('host')}`;
+    const result = await TeacherService.getTeachersByDepartment(
+      filters,
+      baseUrl
+    );
 
     sendResponse(res, {
       statusCode: httpStatus.OK,
@@ -159,26 +165,26 @@ const getTeachersByDepartment = asyncHandler(async (req: Request, res: Response)
       message: 'Teachers by department tree fetched successfully!',
       data: result,
     });
-});
+  }
+);
 
 const deleteTeacher = asyncHandler(async (req: Request, res: Response) => {
   const { id } = req.params;
 
-    const result = await TeacherService.deleteTeacher(id);
+  const result = await TeacherService.deleteTeacher(id);
 
-    sendResponse(res, {
-      statusCode: httpStatus.OK,
-      success: true,
-      message: 'Teacher deleted successfully!',
-      data: result,
-    });
+  sendResponse(res, {
+    statusCode: httpStatus.OK,
+    success: true,
+    message: 'Teacher deleted successfully!',
+    data: result,
+  });
 });
-
 
 export const TeacherController = {
   createTeacher,
   updateTeacher,
   teacherList,
   getTeachersByDepartment,
-  deleteTeacher
+  deleteTeacher,
 };

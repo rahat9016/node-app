@@ -9,21 +9,21 @@ import { groupValidation } from './department.validation';
 const router = express.Router();
 
 router.post(
-  '/department',
+  '/',
   authenticate,
   authorize('admin'),
   validateRequest(groupValidation.departmentFormSchema),
   departmentController.departmentCreate
 );
 router.patch(
-  '/department/:id',
+  '/:id',
   authenticate,
   authorize('admin'),
   validateRequest(groupValidation.departmentFormSchema),
   departmentController.departmentUpdate
 );
-router.get('/department', departmentController.departmentList);
-router.delete('/department/:id', departmentController.departmentDelete);
-router.get('/department/:id', departmentController.departmentGetById);
+router.get('/', departmentController.departmentList);
+router.delete('/:id', departmentController.departmentDelete);
+router.get('/:id', departmentController.departmentGetById);
 
 export const departmentRoutes = router;

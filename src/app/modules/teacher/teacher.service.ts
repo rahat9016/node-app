@@ -1,9 +1,9 @@
 import httpStatus from 'http-status';
 import ApiError from '../../../errors/ApiError';
+import { deleteImage } from '../../util/multerConfig';
 import Department from '../department/department.model';
 import { ITeacher } from './teacher.interface';
 import { Teacher } from './teacher.model';
-import { deleteImage } from '../../util/multerConfig';
 
 const createTeacher = async (payload: ITeacher): Promise<ITeacher> => {
   const result = await Teacher.create(payload);
@@ -101,7 +101,7 @@ const getTeachersByDepartment = async (filters: {
   search?: string;
   department?: string;
   activeStatus?: boolean;
-}): Promise<any[]> => {
+}, baseUrl: string): Promise<any[]> => {
   const { search, department, activeStatus } = filters;
 
   // Build department query
@@ -147,6 +147,7 @@ const getTeachersByDepartment = async (filters: {
       if (!teachersByDepartment.has(deptId)) {
         teachersByDepartment.set(deptId, []);
       }
+      
       teachersByDepartment.get(deptId).push({
         _id: teacher._id,
         name: teacher.name,
@@ -154,9 +155,8 @@ const getTeachersByDepartment = async (filters: {
         mobile: teacher.mobile,
         position: teacher.position,
         dateOfJoining: teacher.dateOfJoining,
-        image: teacher.image,
         activeStatus: teacher.activeStatus,
-        imageUrl: teacher.image ? `${process.env.BASE_URL}/uploads/${teacher.image}` : null
+        imageUrl: teacher.image ? `${baseUrl}/uploads/${teacher.image}` : null
       });
     }
   });

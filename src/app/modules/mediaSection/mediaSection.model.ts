@@ -1,7 +1,7 @@
 import mongoose, { Schema } from 'mongoose';
-import { ILeaflet } from './leaflet.interface';
+import { IMediaSection } from './mediaSection.interface';
 
-  const leafletSchema = new Schema<ILeaflet>(
+  const mediaSectionSchema = new Schema<IMediaSection>(
   {
     image: {
       type: String,
@@ -19,6 +19,12 @@ import { ILeaflet } from './leaflet.interface';
       type: String,
       required: true,
     },
+    sectionType: {
+      type: String,
+      enum: ['HERO', 'LEAFLET', 'SICK_ROOM', 'LIBRARY_ROOM'],
+      default: 'HERO',
+      required: true,
+    },
     activeStatus: {
       type: Boolean,
       default: true,
@@ -29,5 +35,5 @@ import { ILeaflet } from './leaflet.interface';
   }
 );
 
-export const Leaflet = mongoose.model<ILeaflet>('Leaflet', leafletSchema);
+export const MediaSection = mongoose.model<IMediaSection>('MediaSection', mediaSectionSchema);
 
