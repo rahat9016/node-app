@@ -1,15 +1,17 @@
 import express from 'express';
-import { AdmissionRoutes } from '../modules/admissions/admission.routes';
+import { admissionRoutes } from '../modules/admission/admission.routes';
 import { AuthRoutes } from '../modules/auth/auth.routes';
+import { contactInformationRoutes } from '../modules/contact-information/contact-information.routes';
 import { departmentRoutes } from '../modules/department/department.routes';
-import { MediaLibraryRoutes } from '../modules/mediaLibrary/mediaLibrary.routes';
+import { galleryCategoryRoutes } from '../modules/gallery-category/galleryCategory.routes';
+import { GalleryRoutes } from '../modules/gallery/gallery.route';
 import { mediaSectionRoutes } from '../modules/mediaSection/mediaSection.routes';
 import { NewAndNoticeRoutes } from '../modules/news-and-notice/newsNotice.route';
 import { NewsAndTagRoutes } from '../modules/newsTag/newsTag.route';
 import { noticeRoutes } from '../modules/notice/notice.routes';
-import { TeacherRoutes } from '../modules/teacher/teacher.route';
 import { OfficeStaffRoutes } from '../modules/office-staffs/officeStaffs.route';
-import { galleryCategoryRoutes } from '../modules/gallery-category/galleryCategory.routes';
+import { TeacherRoutes } from '../modules/teacher/teacher.route';
+import { admissionNoticeRoutes } from '../modules/admission-notice/admission-notice.route';
 
 const router = express.Router();
 
@@ -21,14 +23,6 @@ const moduleRoutes = [
   {
     path:'/notice',
     route: noticeRoutes, 
-  },
-  {
-    path:'/student',
-    route: AdmissionRoutes
-  },
-  {
-    path: '/media-library',
-    route: MediaLibraryRoutes,
   },
   {
     path: '/department',
@@ -58,6 +52,24 @@ const moduleRoutes = [
     path: '/gallery-category',
     route: galleryCategoryRoutes,
   },
+  {
+    path: '/',
+    route: GalleryRoutes,
+  },
+  {
+    path: '/admission',
+    route: admissionRoutes,
+  },
+  {
+    path: '/contact-information',
+    route: contactInformationRoutes,
+  },
+  {
+    path: '/admission',
+    route: admissionNoticeRoutes,
+  },
+  
+  
 ];
 
 moduleRoutes.forEach(route => router.use(route.path, route.route));

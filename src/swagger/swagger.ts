@@ -12,7 +12,7 @@ const options: swaggerJsdoc.Options = {
     },
     servers: [
       {
-        url: "http://localhost:5000", // change to your dev server
+        url: "http://192.168.100.244:5000",
         description: "Development server",
       },
     ],

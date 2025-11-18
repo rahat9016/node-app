@@ -109,17 +109,6 @@ export const updateNewsNotice = asyncHandler(
       newImageFileName = req.file.filename;
     }
 
-    // Helper: safely convert to ObjectId
-    // const toObjectIdSafe = (id: any): mongoose.Types.ObjectId | null => {
-    //   if (!id) return null;
-    //   if (id instanceof mongoose.Types.ObjectId) return id;
-    //   if (typeof id === "string" && mongoose.Types.ObjectId.isValid(id)) {
-    //     return new mongoose.Types.ObjectId(id);
-    //   }
-    //   return null;
-    // };
-
-    // Handle newsTags
     let tagIdsObject: mongoose.Types.ObjectId[] | undefined;
 
     if (req.body.newsTags !== undefined) {
