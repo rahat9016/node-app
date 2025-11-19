@@ -215,7 +215,7 @@ const getGalleryByCategory = asyncHandler(
   async (req: Request, res: Response) => {
     const filters = {
       search: req.query.search as string,
-      department: req.query.department as string,
+      category: req.query.category as string,
       activeStatus:
         req.query.activeStatus !== undefined
           ? req.query.activeStatus === 'true'

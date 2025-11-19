@@ -13,7 +13,14 @@ router.post(
 );
 router.get('/requirement', admissionController.admissionRequirementList);
 router.get('/requirement/:id', admissionController.getAdmissionRequirementById);
-router.patch('/requirement/:id', admissionController.admissionRequirementUpdate);
-router.delete('/requirement/:id', admissionController.admissionRequirementDelete);
+router.patch(
+  '/requirement/:id',
+  validateRequest(groupValidation.admissionRequirementUpdateSchema),
+  admissionController.admissionRequirementUpdate
+);
+router.delete(
+  '/requirement/:id',
+  admissionController.admissionRequirementDelete
+);
 
 export const admissionRoutes = router;

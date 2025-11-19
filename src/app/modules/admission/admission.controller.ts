@@ -75,27 +75,6 @@ const admissionRequirementList = asyncHandler(async (req: Request, res: Response
     search
   );
 
-  // Transform to grouped structure
-  const groupedData = result.data.reduce((acc: any, item: any) => {
-    if (!acc[item.name]) {
-      acc[item.name] = {
-        name: item.name,
-        activeStatus: item.activeStatus,
-        categories: {}
-      };
-    }
-
-    if (!acc[item.name].categories[item.admissionCategory]) {
-      acc[item.name].categories[item.admissionCategory] = [];
-    }
-
-    acc[item.name].categories[item.admissionCategory].push(...item.points);
-
-    return acc;
-  }, {});
-
-  // Convert object → array output
-  const finalData = Object.values(groupedData);
 
   let meta = undefined;
   if (pagination) {
@@ -118,7 +97,7 @@ const admissionRequirementList = asyncHandler(async (req: Request, res: Response
     statusCode: httpStatus.OK,
     success: true,
     message: "Admission requirements fetched successfully!",
-    data: finalData,
+    data:  result.data,
     meta,
   });
 });

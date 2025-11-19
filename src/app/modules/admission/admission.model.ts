@@ -1,24 +1,34 @@
 import mongoose, { Schema } from 'mongoose';
-import { AdmissionCategory, IAdmissionModel, IAdmissionRequirement } from './admission.interface';
+import {
+  AdmissionCategory,
+  IAdmissionModel,
+  IAdmissionProcess,
+  IAdmissionRequirement,
+} from './admission.interface';
 
+const AdmissionProcessSchema = new Schema<IAdmissionProcess>({
+  admissionCategory: {
+    type: String,
+    enum: Object.values(AdmissionCategory),
+    required: true,
+  },
+  points: {
+    type: [String],
+    required: true,
+  },
+});
 
 const AdmissionSchema = new Schema<IAdmissionRequirement>(
   {
     name: { type: String, required: true, unique: true, trim: true },
-     admissionCategory: {
-      type: String,
-      enum: Object.values(AdmissionCategory),
-      required: true,
-    },
-    points: {
-      type: [String],
+    admissionProcess: {
+      type: [AdmissionProcessSchema],
       required: true,
     },
     activeStatus: {
       type: Boolean,
       default: true,
     },
-    
   },
   { timestamps: true }
 );

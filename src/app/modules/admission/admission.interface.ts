@@ -6,12 +6,14 @@ export enum AdmissionCategory {
   DOCUMENTS = "Required Documents",
   TESTS = "Additional Tests",
 }
-
+export type IAdmissionProcess = {
+  admissionCategory: AdmissionCategory;
+  points: string[];
+}
 export type IAdmissionRequirement = {
   _id?: string;
   name: string;
-  admissionCategory: AdmissionCategory;
-  points: string[]; 
+  admissionProcess: IAdmissionProcess[]; 
   activeStatus?: boolean;
   createdAt?: Date;
   updatedAt?: Date;
