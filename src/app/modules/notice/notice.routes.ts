@@ -19,7 +19,7 @@ router.patch(
   '/:id',
   authenticate,
   authorize('admin'),
-  validateRequest(groupValidation.noticeFormSchema),
+  // validateRequest(groupValidation.noticeFormSchema),
   noticeController.noticeUpdate
 );
 router.get('/', noticeController.noticeList);
