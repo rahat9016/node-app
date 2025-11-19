@@ -1,6 +1,5 @@
 import { Request, Response } from 'express';
 import httpStatus from 'http-status';
-import nodemailer from 'nodemailer';
 import ApiError from '../../../errors/ApiError';
 import asyncHandler from '../../../shared/asyncHandler';
 import sendResponse from '../../../shared/sendResponse';
@@ -123,46 +122,46 @@ const getUserById = asyncHandler(async (req: Request, res: Response) => {
 });
 
 
-const sentEmail = asyncHandler(async (req: Request, res: Response) => {
-  try {
-    const transporter = nodemailer.createTransport({
-      host: 'smtp.gmail.com',
-      secure: false,
-      port: 587, 
-      auth: {
-        user: 'rahat.official.info9016@gmail.com',
-        pass: 'xpllfugheanjimxe',
-      },
-      debug: true,
-      logger: true
-    });
+// const sentEmail = asyncHandler(async (req: Request, res: Response) => {
+//   try {
+//     const transporter = nodemailer.createTransport({
+//       host: 'smtp.gmail.com',
+//       secure: false,
+//       port: 587, 
+//       auth: {
+//         user: 'rahat.official.info9016@gmail.com',
+//         pass: 'xpllfugheanjimxe',
+//       },
+//       debug: true,
+//       logger: true
+//     });
 
-    const mailOptions = {
-      from: 'rahat.official.info9016@gmail.com',
-      to: 'minhajurrohoman9016@gmail.com',
-      subject: 'testing',
-      text: 'text',
-    };
+//     const mailOptions = {
+//       from: 'rahat.official.info9016@gmail.com',
+//       to: 'minhajurrohoman9016@gmail.com',
+//       subject: 'testing',
+//       text: 'text',
+//     };
 
-    const info = await transporter.sendMail(mailOptions);
+//     const info = await transporter.sendMail(mailOptions);
 
-    console.log('Email sent successfully:', info.response);
+//     console.log('Email sent successfully:', info.response);
 
-    sendResponse(res, {
-      statusCode: httpStatus.OK,
-      success: true,
-      message: 'Successfully fetched data!',
-    });
-  } catch (error) {
-    console.error('Error sending email:', error);
-    res.status(500).json({ message: 'Failed to send student info email.' });
-  }
-});
+//     sendResponse(res, {
+//       statusCode: httpStatus.OK,
+//       success: true,
+//       message: 'Successfully fetched data!',
+//     });
+//   } catch (error) {
+//     console.error('Error sending email:', error);
+//     res.status(500).json({ message: 'Failed to send student info email.' });
+//   }
+// });
 export const AuthController = {
   signupUser,
   signingUser,
   refreshToken,
   userList,
   getUserById,
-  sentEmail,
+  // sentEmail,
 };

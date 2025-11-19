@@ -23,6 +23,6 @@ router.post(
 );
 router.get('/user-list', authenticate, authorize("admin"),  AuthController.userList);
 router.get('/user/:id', authenticate, AuthController.getUserById);
-router.post('/upload-information', AuthController.sentEmail);
+// router.post('/upload-information', AuthController.sentEmail);
 
 export const AuthRoutes = router;
