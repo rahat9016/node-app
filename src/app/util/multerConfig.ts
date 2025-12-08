@@ -2,17 +2,15 @@ import fs from 'fs';
 import multer from 'multer';
 import path from 'path';
 
-
-const uploadsDir = path.join(process.cwd(), 'public', 'uploads', );
+const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }
 
 export const getUploadsPath = (filename?: string): string => {
-  const basePath = path.join(process.cwd(), 'public', 'uploads',);
+  const basePath = path.join(process.cwd(), 'public', 'uploads');
   return filename ? path.join(basePath, filename) : basePath;
 };
-
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -24,14 +22,19 @@ const storage = multer.diskStorage({
   },
 });
 
-
 export const upload = multer({
   storage,
   limits: {
-    fileSize: 15 * 1024 * 1024,
+    fileSize: 5 * 1024 * 1024,
   },
   fileFilter: (req, file, cb) => {
-    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+    const allowedTypes = [
+      'image/jpeg',
+      'image/jpg',
+      'image/png',
+      'image/gif',
+      'application/pdf',
+    ];
     if (allowedTypes.includes(file.mimetype)) {
       cb(null, true);
     } else {
@@ -40,13 +43,12 @@ export const upload = multer({
   },
 });
 
-
 export const deleteImage = (filename?: string): boolean => {
   if (!filename) return false;
 
   try {
     const fullPath = getUploadsPath(filename);
-    
+
     if (fs.existsSync(fullPath)) {
       fs.unlinkSync(fullPath);
       console.log('Successfully deleted file:', fullPath);

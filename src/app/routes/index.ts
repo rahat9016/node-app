@@ -1,4 +1,5 @@
 import express from 'express';
+import { admissionNoticeRoutes } from '../modules/admission-notice/admission-notice.route';
 import { admissionRoutes } from '../modules/admission/admission.routes';
 import { AuthRoutes } from '../modules/auth/auth.routes';
 import { contactInformationRoutes } from '../modules/contact-information/contact-information.routes';
@@ -10,8 +11,8 @@ import { NewAndNoticeRoutes } from '../modules/news-and-notice/newsNotice.route'
 import { NewsAndTagRoutes } from '../modules/newsTag/newsTag.route';
 import { noticeRoutes } from '../modules/notice/notice.routes';
 import { OfficeStaffRoutes } from '../modules/office-staffs/officeStaffs.route';
+import { SchoolNoticeRoutes } from '../modules/school-notice/school-notice.route';
 import { TeacherRoutes } from '../modules/teacher/teacher.route';
-import { admissionNoticeRoutes } from '../modules/admission-notice/admission-notice.route';
 
 const router = express.Router();
 
@@ -23,6 +24,10 @@ const moduleRoutes = [
   {
     path:'/notice',
     route: noticeRoutes, 
+  },
+  {
+    path:'/',
+    route: SchoolNoticeRoutes, 
   },
   {
     path: '/department',
